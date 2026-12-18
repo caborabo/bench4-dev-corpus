@@ -1,0 +1,21 @@
+import { provideHttpClient, withFetch } from '@angular/common/http'
+import { provideRouter } from '@angular/router'
+import { QueryClient, provideTanStackQuery } from '@tanstack/angular-query'
+import { routes } from './app.routes'
+import type { ApplicationConfig } from '@angular/core'
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideHttpClient(withFetch()),
+    provideRouter(routes),
+    provideTanStackQuery(() => new QueryClient()),
+  ],
+}
+
+function formatTargetDir(targetDir: string) {
+  return targetDir
+    .trim()
+    .replace(/[<>:"\\|?*]/g, '')
+    .replace(/\/+$/g, '')
+}
+
