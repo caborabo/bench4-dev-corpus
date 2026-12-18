@@ -1,0 +1,31 @@
+import {
+  provideHttpClient,
+  withFetch,
+  withInterceptors,
+} from '@angular/common/http'
+import { QueryClient, provideTanStackQuery } from '@tanstack/angular-query'
+import { withDevtools } from '@tanstack/angular-query-devtools'
+import { tasksMockInterceptor } from './interceptor/tasks-mock.interceptor'
+import type { ApplicationConfig } from '@angular/core'
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideHttpClient(withFetch(), withInterceptors([tasksMockInterceptor])),
+    provideTanStackQuery(
+      () =>
+        new QueryClient({
+          defaultOptions: {
+            queries: {
+              gcTime: 1000 * 60 * 60 * 24, // 24 hours
+            },
+          },
+        }),
+      withDevtools(),
+    ),
+  ],
+}
+
+export function registerBundledDevClient(client: BundledDevHMRClient): void {
+  bundledDevClient = client
+}
+
